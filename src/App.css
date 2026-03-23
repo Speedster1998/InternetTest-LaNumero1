@@ -1,0 +1,453 @@
+:root {
+  --primary: #0070f3;
+  --success: #0070e0;
+  --error: #ff0000;
+  --bg: #f4f7f6;
+}
+
+h1{
+  font-size: 34pt;
+  margin-top: 0px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+img{
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+body, #root {
+  background-image: url("./Images/Networks_background.jpg");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  background-color: white;
+  padding-top: 1.6rem;
+  padding-bottom: 2.5rem;
+  padding-right: 2.5rem;
+  padding-left: 2.5rem;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  box-sizing: border-box;
+
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0051ad;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.result {
+  padding: 11.5px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  border-radius: 25px;
+}
+
+.status-label-static {
+  color: rgb(60, 60, 60);
+}
+
+.status-low { color: #ff4d4d; }
+.status-mod { color: #e19200; }
+.status-opt { color: #2ecc71; }
+.status-exc { color: #0070f3; }
+
+/* El contenedor del spinner para centrarlo */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* El círculo animado */
+.loader {
+  display: block;
+  margin: auto;
+  border: 4px solid #f3f3f3; /* Color de fondo del círculo */
+  border-top: 4px solid #0070f3; /* Color de la parte que gira */
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+/* Definición de la animación */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Un pequeño texto opcional */
+.loading-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* --- FORMULARIO --- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 15px;
+}
+
+.login-form input {
+  padding: 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #0070f3;
+}
+
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+
+.select-trigger {
+  padding: 11px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+}
+
+.select-trigger.active {
+  border-color: var(--primary);
+}
+
+/* La lista con scroll */
+.select-options-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1.5px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 1000;
+  
+  max-height: 180px; /* Altura máxima para mostrar unas 4 o 5 opciones */
+  overflow-y: auto;  /* Habilita el scroll interno */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.select-options-list li {
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.select-options-list li:hover {
+  background-color: #f0f7ff;
+  color: var(--primary);
+}
+
+.select-options-list li.selected {
+  background-color: #e6f0ff;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* Icono de flecha manual */
+.arrow-icon::after {
+  content: '';
+  border: solid #888;
+  border-width: 0 2px 2px 0;
+  display: flex;
+  padding: 3px;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.select-trigger.active .arrow-icon::after {
+  transform: rotate(-135deg);
+}
+
+
+/* --- MÉTRICA DEL PING --- */
+.metrics-row {
+  padding: 4px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.metrics-row p {
+  margin: 0;
+  font-size: 11.5pt;
+  color: #555;
+}
+
+.speed-value {
+  font-size: 2.1rem;
+}
+
+.gauge-container {
+  width: 200px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.gauge-body {
+  width: 160px;
+  height: 80px; /* Mitad del ancho para hacer el semicírculo */
+  background: #eee;
+  border-radius: 100px 100px 0 0; /* Semicírculo superior */
+  position: relative;
+  /*overflow: hidden;*/
+  border-bottom: 5px solid var(--primary);
+  background-image: conic-gradient(
+    from 270deg at 50% 100%,
+    
+    /* 0 Mbps (Gruesa) */
+    #909090 0deg, #909090 1.5deg,
+    transparent 1.5deg 18deg,
+    
+    /* 10 y 20 Mbps (Finas) */
+    #7a7b7d 18deg, #7a7b7d 18.5deg, /* Usamos .5deg para marcas finas */
+    transparent 18.5deg 36deg,
+    #7a7b7d 36deg, #7a7b7d 36.5deg,
+    transparent 36.5deg 54deg,
+    
+    /* 30 y 40 Mbps (Finas) */
+    #7a7b7d 54deg, #7a7b7d 54.5deg,
+    transparent 54.5deg 72deg,
+    #7a7b7d 72deg, #7a7b7d 72.5deg,
+    transparent 72.5deg 89deg,
+    
+    /* 50 Mbps (Gruesa - Un poco antes del centro) */
+    #909090 89deg, #909090 91deg, 
+    transparent 91deg 108deg,
+    
+    /* 60 y 70 Mbps (Finas) */
+    #7a7b7d 108deg, #7a7b7d 108.5deg,
+    transparent 108.5deg 126deg,
+    #7a7b7d 126deg, #7a7b7d 126.5deg,
+    transparent 126.5deg 144deg,
+    
+    /* 80 y 90 Mbps (Finas) */
+    #7a7b7d 144deg, #7a7b7d 144.5deg,
+    transparent 144.5deg 162deg,
+    #7a7b7d 162deg, #7a7b7d 162.5deg,
+    transparent 162.5deg 179deg,
+    
+    /* 100 Mbps (Gruesa - Final) */
+    #909090 179deg, #909090 181deg
+  );
+}
+
+/* Para que las rayas no lleguen hasta el centro y parezca un reloj real */
+.gauge-body::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 68px;
+  background: #eee; /* Esto "tapa" el centro del gradiente */
+  border-radius: 100px 100px 0 0;
+  z-index: 1;
+}
+
+.gauge-needle {
+  width: 4px;
+  height: 58px;
+  background: #333;
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 1.5px);
+  transform-origin: bottom center; /* Rota desde la base */
+  transform: rotate(0deg);
+  /* transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1); Movimiento suave */
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+
+.gauge-center {
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 7.5px);
+  z-index: 3;
+}
+
+
+/* --- BOTÓN "CERRAR SESIÓN" --- */
+.logout-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-bottom: -12px;
+  top: -10px;
+  right: -10px;
+  background-color: transparent;
+  color: rgb(140, 140, 140);
+  padding: 8px 15px !important;
+  font-size: 0.8rem !important;
+  border-radius: 5px;
+  cursor: pointer;
+  gap: 5px;
+  width: auto;
+}
+
+.logout-button:hover {
+  background-color: transparent !important;
+  color: #e19200;
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* Asegúrate de que el contenedor tenga posición relativa */
+.test-screen {
+  position: relative;
+}
+
+/* --- MODAL --- */
+/* Ventana de confirmación de cierre de sesión */
+/* Fondo oscuro detrás del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* La caja del mensaje */
+.modal-content {
+  background: white;
+  padding-top: 30px;
+  padding-bottom: 18px;
+  padding-right: 30px;
+  padding-left: 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  max-width: 400px;
+  width: 70%;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+
+.btn-confirm {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 20px !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-confirm:hover{
+  background-color: #b73939 !important;
+}
+
+.btn-cancel {
+  background-color: #eee;
+  color: #333;
+  border: none;
+  padding: 10px 20px !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover{
+  background-color: #d2d2d2 !important;
+}
+
+/* --- DISEÑO RESPONSIVO --- */
+@media (max-width: 480px) {
+  .container {
+    overflow: visible !important;
+    padding: 1.5rem;
+    width: 92%;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  img {
+    max-width: 180px;
+  }
+}
